@@ -1,0 +1,23 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+.env
+.env.*
+!.env.example
+
+# Downloaded model weights and third-party reference imagery.
+*.task
+/archive/aloha_tracking_fixture.png
+
+# Local session data and fresh benchmark outputs.
+/runs/
+/data/
+/rehearsal*.csv

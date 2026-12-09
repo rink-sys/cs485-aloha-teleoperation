@@ -1,0 +1,7 @@
+# Tested together on Windows with Python 3.14.3
+mujoco==4.0.1
+mujoco-menagerie==2026.11.3
+mediapipe==1.2.3
+opencv-python==5.1.0.95
+numpy==2.5.5
+matplotlib==3.11.2

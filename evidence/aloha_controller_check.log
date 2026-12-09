@@ -1,0 +1,17 @@
+Left: joints [0, 1, 2, 3, 4, 5], arm actuators [0, 1, 2, 3, 4, 5], gripper 6 [0.002, 0.037], site 1
+Right: joints [8, 9, 10, 11, 12, 13], arm actuators [7, 8, 9, 10, 11, 12], gripper 13 [0.002, 0.037], site 4
+Arm target bounds (rad): [-3.14158 -1.85005 -1.76278 -3.14158 -1.8675  -3.14158] [3.14158 1.25664 1.6057  3.14158 2.23402 3.14158]
+Neutral-to-settled travel (mm): [15.28 15.28]
+Peak post-settle drift over 2 s (mm): [0.666 0.666]
+Left X trial travel (mm): [52.3  -0.   -2.21]
+Left Y trial travel (mm): [ -0.95 -38.05  -0.9 ]
+Left Z trial travel (mm): [ 2.04  0.   51.62]
+Left summed finger travel open / pinched (mm): 74.00 / 16.49
+Left drift after loss over 2 s (mm): 0.379
+Right X trial travel (mm): [51.78 -0.    0.55]
+Right Y trial travel (mm): [  0.95 -38.04  -0.9 ]
+Right Z trial travel (mm): [-2.04 -0.   51.62]
+Right summed finger travel open / pinched (mm): 74.00 / 16.49
+Right drift after loss over 2 s (mm): 0.379
+Bilateral opposite Z travel (mm): [ 40.29 -41.54]
+PASS: camera-free physics/controller checks and MediaPipe blank-frame smoke test.
