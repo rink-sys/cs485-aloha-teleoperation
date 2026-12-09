@@ -8,6 +8,8 @@ A CS 485 Physical AI project that converts two hands tracked by a webcam into co
 
 ## What we found
 
+The [4K matched-intention replay](evidence/aloha_matched_intention_replay.mp4) compares C1 and C2 on a scripted bilateral workspace-edge task. With identical hand input the fixed-gain baseline misses. When the hand inputs are calculated for the same robot target, both controllers reach it.
+
 - The original 96-run ablation reused the same hand trajectories. Different mappings turned the same input into different intended robot goals, so the accuracy advantage depended partly on the selected input-to-target pairs.
 - The 2,684-run follow-up also tested **matched intention**. With standard synthetic noise on the three common targets, every controller passed **90/90** reaches at the 25 mm tolerance. Median final errors were about **17 mm**.
 - In those matched runs, adding smoothing and rate limiting to the improved mapping changed median hold jitter from **2.76 to 1.62 mm** and median simulated motion onset from **167 to 233 ms**. The component tests linked most of the hold-jitter reduction on those ramps to filtering.
