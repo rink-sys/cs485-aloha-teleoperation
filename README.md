@@ -1,12 +1,12 @@
 ﻿# Webcam teleoperation of a simulated ALOHA robot
 
-A CS 485 Physical AI project that converts two hands tracked by a webcam into commands for the ALOHA dual-arm robot in MuJoCo. The project also evaluates how hand-to-robot mapping, filtering, and rate limits affect reaching accuracy, hold jitter, and motion-onset delay under scripted inputs.
+This repository documents the final submission for a CS 485 Physical AI class project. A webcam tracks two hands to control a simulated ALOHA dual-arm robot in MuJoCo. Scripted experiments evaluate how hand-to-robot mapping, filtering, and rate limits affect reaching accuracy, hold jitter, and motion-onset delay.
 
 ![ALOHA in the MuJoCo workspace](evidence/aloha_baseline.png)
 
 **Start here** for the setup, demo, and reproduction commands. See the [original evaluation](ALOHA_ENGINEERING_EVALUATION.md) and the [revised fairness evaluation](ALOHA_FAIRNESS_EVALUATION.md) for methods and detailed results. The [four-controller replay](evidence/aloha_ablation_replay.mp4) shows a single matched scripted task. The [revised results figure](evidence/aloha_fairness_figure.png) summarizes the follow-up experiment.
 
-## What we found
+## Final findings
 
 The [4K matched-intention replay](evidence/aloha_matched_intention_replay.mp4) compares C1 and C2 on a scripted bilateral workspace-edge task. With identical hand input the fixed-gain baseline misses. When the hand inputs are calculated for the same robot target, both controllers reach it.
 
@@ -128,7 +128,7 @@ In the scripted experiments Python specifies hand-feature endpoints and a ramp f
 
 Final error is distance from the measured gripper site to the target at five seconds. Jitter is RMS gripper position variation around its own mean during the final two seconds. Onset is a sampled displacement threshold toward the target. Success requires one second inside the specified radius, simultaneously for both active arms. See the [fairness evaluation](ALOHA_FAIRNESS_EVALUATION.md) for exact perturbation levels, seeds, timing, thresholds, and interpretation.
 
-## Teammate handoff
+## Repository contents
 
 | Location | Purpose |
 | --- | --- |
@@ -139,12 +139,6 @@ Final error is distance from the measured gripper site to the target at five sec
 | [aloha_reach_study.py](aloha_reach_study.py) | Optional experiment mode for recorded operator reaching |
 | [evidence/](evidence/) | Reference results, charts and simulation replays |
 | [archive/](archive/) | Earlier prototypes, related-work notes, and unused human-study materials |
-
-1. Run the controller check before modifying the system and keep a known-good C4 reference run.
-2. When testing a controller change, use a branch and keep the mapping and control switches independent. Keep input traces, seeds and targets matched between controllers.
-3. Write new trial outputs to `runs/`. Record what changed and the command, dependency versions, and study parameters needed to reproduce the result. Update the interpretation together with any new reference dataset.
-4. If continuing the study, first validate MediaPipe noise and camera-to-motion timing with synchronized live data. If doing human trials, use the operator protocol and report those data separately from scripted runs. Do not commit identifying recordings or responses.
-5. For a grasping follow-up, define success using the object's measured pose and physical contact, lift, and release. A gripper-close command alone does not establish a successful grasp.
 
 ## Credits
 
