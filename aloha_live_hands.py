@@ -76,8 +76,25 @@ class Arm:
 
 
 class Teleoperation:
-    def __init__(self, objects=False):
+    def __init__(self, objects=False, *, grasp=False):
         spec = mm.get("aloha").spec()
+        if grasp:
+            # The tabletop is below the hand-motion envelope. Put a narrow
+            # stand under the cube so the fingers can close around its sides.
+            center = [-0.148, -0.019]
+            top = 0.255
+            spec.worldbody.add_geom(
+                name="grasp_stand", type=mujoco.mjtGeom.mjGEOM_BOX,
+                pos=[*center, top / 2], size=[0.011, 0.010, top / 2],
+                rgba=[0.28, 0.52, 0.65, 1],
+            )
+            cube = spec.worldbody.add_body(name="grasp_cube", pos=[*center, top + 0.0155])
+            cube.add_freejoint()
+            cube.add_geom(
+                name="grasp_cube", type=mujoco.mjtGeom.mjGEOM_BOX,
+                size=[0.015] * 3, rgba=[1, 0.35, 0.04, 1], density=250,
+                friction=[1.3, 0.005, 0.0001], condim=4,
+            )
         if objects:
             # Retain the original pilot props as a separate, experimental mode.
             for name, pos, size, color, density in (
@@ -293,7 +310,7 @@ def live(args):
                 f"Could not open camera {args.camera}. Check that the physical webcam works "
                 "in the Camera app, then close that app before retrying."
             )
-        robot = None if args.tracking_only else Teleoperation(args.objects)
+        robot = None if args.tracking_only else Teleoperation(args.objects, grasp=args.grasp)
         with ExitStack() as stack:
             landmarker = stack.enter_context(create_landmarker())
             viewer = None
@@ -458,18 +475,26 @@ def main():
         "--swap-hands", action=argparse.BooleanOptionalAction, default=True,
         help="Reverse MediaPipe's handedness labels (enabled for the integrated webcam)",
     )
-    parser.add_argument("--objects", action="store_true", help="Include the experimental cube and bar")
+    props = parser.add_mutually_exclusive_group()
+    props.add_argument("--objects", action="store_true", help="Include the original experimental cube and bar")
+    props.add_argument("--grasp", action="store_true", help="Place a graspable cube near the left gripper")
     parser.add_argument("--log", type=Path, help="Write frame metrics to a new CSV")
     parser.add_argument("--duration", type=float, help="Stop after this many seconds of live capture")
     args = parser.parse_args()
-    if args.study and (args.objects or not re.fullmatch(r"P[0-9]{2,4}", args.participant or "")):
+    if args.study and (args.objects or args.grasp
+                       or not re.fullmatch(r"P[0-9]{2,4}", args.participant or "")):
         parser.error("--study requires a pseudonymous --participant such as P01 and the plain scene")
+    if args.grasp and args.tracking_only:
+        parser.error("--grasp requires the simulation")
     if args.duration is not None and (not np.isfinite(args.duration) or args.duration <= 0):
         parser.error("--duration must be a positive finite number")
     if args.check:
-        from aloha_pilot_check import run_check
+        from aloha_pilot_check import run_check, run_grasp_check
 
-        run_check(args.objects)
+        if args.grasp:
+            run_grasp_check()
+        else:
+            run_check(args.objects)
     else:
         try:
             live(args)

@@ -108,3 +108,39 @@ def run_check(objects=False):
         blank = mp.Image(image_format=mp.ImageFormat.SRGB, data=np.zeros((240, 320, 3), np.uint8))
         assert not hand_samples(landmarker.detect_for_video(blank, 0), 4 / 3)[0]
     print("PASS: camera-free physics/controller checks and MediaPipe blank-frame smoke test.")
+
+
+def run_grasp_check():
+    from aloha_live_hands import Teleoperation
+
+    robot = Teleoperation(grasp=True)
+    cube = robot.data.body("grasp_cube")
+    cube_geom = robot.model.geom("grasp_cube").id
+    start_height = cube.xpos[2]
+    robot.calibrate({"Left": (np.zeros(3), .7)})
+    stages = (
+        ([0, 0, 0], .7),
+        ([.04, 0, .07], .7),
+        ([.04, 0, .07], .1),
+        ([.04, 0, -.03], .1),
+        ([.04, 0, -.03], .7),
+    )
+    heights = []
+    for index, (position, pinch) in enumerate(stages):
+        for _ in range(60):
+            robot.update({"Left": (np.array(position), pinch)}, 1 / 30)
+            robot.step(1 / 30)
+        heights.append(cube.xpos[2])
+        if index == 3:
+            contact_geoms = {robot.model.geom(int(geom)).name
+                             for contact in robot.data.contact if cube_geom in contact.geom
+                             for geom in contact.geom if geom != cube_geom}
+            assert any(name.startswith("left/left_g") for name in contact_geoms)
+            assert any(name.startswith("left/right_g") for name in contact_geoms)
+            assert "grasp_stand" not in contact_geoms
+    assert heights[3] - start_height > .04, heights
+    assert heights[3] - heights[4] > .04, heights
+    robot.reset()
+    np.testing.assert_allclose(cube.xpos[2], start_height, atol=.001)
+    print(f"PASS: both fingers contacted the cube, lifted it "
+          f"{1000 * (heights[3] - start_height):.1f} mm, and released it.")

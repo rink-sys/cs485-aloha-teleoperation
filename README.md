@@ -59,7 +59,17 @@ Move one hand at a time to check its arm, then move both. Pinch thumb and index 
 | First launch cannot load ALOHA | Allow Menagerie to acquire the official asset, then retry. |
 | The viewer cannot start on a headless machine | Use the camera-free benchmark commands below. |
 
-For optional local metrics, create `runs` and run with `--log runs/demo.csv`. Use a fresh filename because the app protects existing CSVs. `--duration 15` ends capture after roughly 15 seconds. `--objects` loads experimental props. Grasping has not been evaluated. `--study` provides an optional fixed-target operator mode described in the [archived operator protocol](archive/ALOHA_STUDY_PROTOCOL.md).
+For optional local metrics, create `runs` and run with `--log runs/demo.csv`. Use a fresh filename because the app protects existing CSVs. `--duration 15` ends capture after roughly 15 seconds. `--objects` loads the original experimental props. `--study` provides an optional fixed-target operator mode described in the [archived operator protocol](archive/ALOHA_STUDY_PROTOCOL.md).
+
+### Grasp a cube
+
+```powershell
+.\.venv\Scripts\python.exe aloha_live_hands.py --grasp
+```
+
+The orange cube starts on a narrow stand near the left gripper. Calibrate with **C**, then use the left hand with thumb and index spread apart. Move it slightly toward the center of the mirrored image and down until the cube is between the fingertips. Pinch, pause briefly for the fingers to close, then lift slowly. Open your pinch to release and press **R** to reset the cube and arms.
+
+`python aloha_live_hands.py --check --grasp` reproduces a scripted grasp using physical contact with both fingers. The check lifted the cube about 54 mm and released it. This is a separate demo and does not change the reaching study or establish live grasp success.
 
 ## Reproduce the results
 
